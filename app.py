@@ -100,6 +100,7 @@ with performance:
         st.plotly_chart(px.bar(tr,x='Sell date',y='Net P/L',title='Completed trade profit/loss'),use_container_width=True)
         st.plotly_chart(px.pie(names=['Winning','Losing','Breakeven'],values=[wins,losses,len(tr)-wins-losses],hole=.5,title='Trade outcomes'),use_container_width=True)
 with history:
+        tr.insert(0,'Trade ID',range(1,len(tr)+1))
     st.dataframe(tr,use_container_width=True)
     st.download_button('Download trade history',tr.to_csv(index=False),'trades.csv','text/csv')
     st.dataframe(pd.DataFrame(fills,columns=['Execution date','Side','Price']),use_container_width=True)
